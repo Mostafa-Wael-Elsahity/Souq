@@ -1,17 +1,27 @@
 package com.phoenix.Souq.dto;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+
+import javax.validation.constraints.NotNull;
+import java.time.LocalDateTime;
 
 @Data
+@Setter
+@Getter
 public class ProductDto {
-    private Long id;
+
     private String name;
     private Double price;
     private String description;
     private String imageUrl;
+
+    @NotNull
     private Integer stockQuantity;
-    private String createdAt;
-    private String updatedAt;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private String owner;
     private String category;
 }
