@@ -16,4 +16,8 @@ public class SellerNotFoundException extends RuntimeException {
     public SellerNotFoundException() {
         super();
     }
+
+    protected SellerNotFoundException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
+    }
 }
