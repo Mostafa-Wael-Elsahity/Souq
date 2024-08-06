@@ -3,7 +3,7 @@ package com.phoenix.Souq;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.phoenix.Souq")
 public class SouqApplication {
 
     public static void main(String[] args) {

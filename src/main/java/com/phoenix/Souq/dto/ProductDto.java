@@ -16,6 +16,7 @@ public class ProductDto {
     private Double price;
     private String description;
     private String imageUrl;
+    private String password;
 
     @NotNull
     private Integer stockQuantity;
