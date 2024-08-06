@@ -45,6 +45,4 @@ public class AddressService {
     public AddressDto getAddressByZipCodeAndCountryAndRegionAndCityAndStreetAndBuilding(String zipCode, String country, String region, String city, String street, String building) {
         return AddressMapper.INSTANCE.toDto(addressRepository.findByZipCodeAndCountryAndRegionAndCityAndStreetAndBuilding(zipCode, country, region, city, street, building));
     }
-
-
 }

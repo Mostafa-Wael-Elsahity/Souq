@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
 @Controller
-@RequestMapping("/seller")
+@RequestMapping("/sellers")
 public class SellerController {
 
     private final SellerService sellerService;
