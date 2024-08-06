@@ -29,14 +29,14 @@ public class Customer {
     private String lastName;
 
 
-    @Column(name = "username", unique = true)
+    @Column(name = "username", unique = true, nullable = false)
     private String username;
 
-    @Column(name = "email", unique = true)
+    @Column(name = "email", unique = true, nullable = false)
     @Email
     private String email;
 
-    @Column(name = "password")
+    @Column(name = "password", nullable = false)
     @Size(min = 8, message = "Password must be at least 8 characters long")
     private String password;
 
