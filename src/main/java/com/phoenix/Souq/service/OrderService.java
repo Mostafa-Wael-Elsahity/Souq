@@ -51,9 +51,7 @@ public class OrderService {
     }
 
     public OrderDto createOrder(OrderDto orderDto) {
-        System.out.println("OrderDto = " + orderDto); // Debug statement
         Order order = OrderMapper.INSTANCE.toEntity(orderDto);
-        System.out.println("Order = " + order); // Debug statement
         return OrderMapper.INSTANCE.toDto(orderRepository.save(order));
     }
 }
