@@ -7,9 +7,9 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "inventory")
-@Data
-@Setter
 @Getter
+@Setter
+@Data
 public class Inventory {
 
     @Id
@@ -17,9 +17,12 @@ public class Inventory {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "quantity")
+    @Column(name = "product_id", nullable = false)
+    private Integer productId;
+
+    @Column(name = "quantity", nullable = false)
     private Integer quantity;
 
-    @Column(name = "price")
+    @Column(name = "price", nullable = false)
     private Double price;
 }
