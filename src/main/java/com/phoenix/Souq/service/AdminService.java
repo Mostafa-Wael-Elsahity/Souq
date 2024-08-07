@@ -1,7 +1,6 @@
 package com.phoenix.Souq.service;
 
 import com.phoenix.Souq.dto.AdminDto;
-import com.phoenix.Souq.dto.CustomerDto;
 import com.phoenix.Souq.entity.Admin;
 import com.phoenix.Souq.mapper.AdminMapper;
 import com.phoenix.Souq.repository.AdminRepository;
@@ -21,9 +20,7 @@ public class AdminService {
     }
 
     public AdminDto createAdmin(AdminDto adminDto) {
-        Admin admin = new Admin();
-        admin.setEmail(adminDto.getEmail());
-        admin.setPassword(adminDto.getPassword());
+        Admin admin = AdminMapper.INSTANCE.toEntity(adminDto);
         return AdminMapper.INSTANCE.toDto(adminRepository.save(admin));
     }
 
@@ -40,9 +37,9 @@ public class AdminService {
     public AdminDto updateAdmin(Long id, AdminDto adminDto) {
         Admin admin = adminRepository.findById(id).orElse(null);
         if (admin != null) {
-            admin.setEmail(adminDto.getEmail());
-            admin.setPassword(adminDto.getPassword());
-            return AdminMapper.INSTANCE.toDto(adminRepository.save(admin));
+            Admin updateAdmin = AdminMapper.INSTANCE.toEntity(adminDto);
+            updateAdmin.setId(id);
+            return AdminMapper.INSTANCE.toDto(adminRepository.save(updateAdmin));
         }
         return null;
     }
@@ -84,7 +81,7 @@ public class AdminService {
         return AdminMapper.INSTANCE.toDto(admin);
     }
 
-    public List<CustomerDto> getAllAdmins() {
+    public List<Admin> getAllAdmins() {
         return AdminMapper.INSTANCE.toDtoList(adminRepository.findAll());
     }
 }

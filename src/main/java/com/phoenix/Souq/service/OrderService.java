@@ -24,42 +24,26 @@ public class OrderService {
         orderRepository.deleteById(id);
     }
 
-    public void updateOrder(Long id, @Valid OrderDto order) {
-        Order orderToUpdate = orderRepository.findById(id).orElseThrow(() -> new IllegalStateException("Order with id " + id + " does not exist"));
-        orderToUpdate.setStatus(order.getStatus());
-        orderToUpdate.setOrderDate(order.getOrderDate());
-        orderToUpdate.setQuantity(order.getQuantity());
-        orderToUpdate.setPaymentMethod(order.getPaymentMethod());
-        orderToUpdate.setTotalPrice(order.getTotalPrice());
-        orderRepository.save(orderToUpdate);
-    }
-
-    public Order getOrder(Long id) {
-        return orderRepository.findById(id).orElseThrow(() -> new IllegalStateException("Order with id " + id + " does not exist"));
-    }
-
-    public Iterable<Order> getOrders() {
-        return orderRepository.findAll();
-    }
-
-    public void addOrder(Order order) {
+    public void updateOrder(Long id, @Valid OrderDto orderDto) {
+        Order order = OrderMapper.INSTANCE.toEntity(orderDto);
+        order.setId(id);
         orderRepository.save(order);
+    }
+
+    public OrderDto getOrder(Long id) {
+        return OrderMapper.INSTANCE.toDto(orderRepository.findById(id).orElseThrow(() -> new IllegalStateException("Order with id " + id + " does not exist")));
     }
 
     public void deleteAllOrders() {
         orderRepository.deleteAll();
     }
 
-    public List<Order> findAllByStatus(OrderStatus status) {
-        return orderRepository.findAllByStatus(status);
-    }
-
-    public List<Order> findAllByUserId(Long userId) {
-        return orderRepository.findAllByUserId(userId);
+    public List<OrderDto> findAllByStatus(OrderStatus status) {
+        return OrderMapper.INSTANCE.toDtoList(orderRepository.findAllByStatus(status));
     }
 
     public List<OrderDto> getAllOrders() {
-        return orderRepository.findAll().stream().map(OrderMapper.INSTANCE::toDto).toList();
+        return OrderMapper.INSTANCE.toDtoList(orderRepository.findAll());
     }
 
     public OrderDto getOrderById(Long id) {
@@ -67,7 +51,9 @@ public class OrderService {
     }
 
     public OrderDto createOrder(OrderDto orderDto) {
+        System.out.println("OrderDto = " + orderDto); // Debug statement
         Order order = OrderMapper.INSTANCE.toEntity(orderDto);
+        System.out.println("Order = " + order); // Debug statement
         return OrderMapper.INSTANCE.toDto(orderRepository.save(order));
     }
 }

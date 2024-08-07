@@ -1,8 +1,10 @@
 package com.phoenix.Souq.service;
 
 import com.phoenix.Souq.dto.SellerDto;
+import com.phoenix.Souq.entity.Seller;
 import com.phoenix.Souq.mapper.SellerMapper;
 import com.phoenix.Souq.repository.SellerRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,52 +14,33 @@ public class SellerService {
 
     private final SellerRepository sellerRepository;
 
+    @Autowired
     public SellerService(SellerRepository sellerRepository) {
         this.sellerRepository = sellerRepository;
-    }
-
-    public SellerRepository getSellerRepository() {
-        return sellerRepository;
-    }
-
-    public void deleteSeller(Long id) {
-        sellerRepository.deleteById(id);
     }
 
     public List<SellerDto> getAllSellers() {
         return SellerMapper.INSTANCE.toDtoList(sellerRepository.findAll());
     }
 
-    public SellerDto updateSeller(Long id, SellerDto sellerDto) {
-        SellerDto sellerDto1 = SellerMapper.INSTANCE.toSellerDto(sellerRepository.findById(id).get());
-        sellerDto1.setEmail(sellerDto.getEmail());
-        sellerDto1.setUsername(sellerDto.getUsername());
-        sellerDto1.setPassword(sellerDto.getPassword());
-        sellerDto1.setPhoneNumber(sellerDto.getPhoneNumber());
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.save(SellerMapper.INSTANCE.toSeller(sellerDto1)));
+    public SellerDto getSellerById(Long id) {
+        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findById(id).orElseThrow(() -> new IllegalStateException("Seller with id " + id + " does not exist")));
     }
 
     public SellerDto createSeller(SellerDto sellerDto) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.save(SellerMapper.INSTANCE.toSeller(sellerDto)));
+        Seller seller = SellerMapper.INSTANCE.toSeller(sellerDto);
+        seller = sellerRepository.save(seller);
+        return SellerMapper.INSTANCE.toSellerDto(seller);
     }
 
-    public SellerDto getSellerById(Long id) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findById(id).get());
+    public SellerDto updateSeller(Long id, SellerDto sellerDto) {
+        Seller seller = SellerMapper.INSTANCE.toSeller(sellerDto);
+        seller.setId(id);
+        seller = sellerRepository.save(seller);
+        return SellerMapper.INSTANCE.toSellerDto(seller);
     }
 
-    public SellerDto getSellerByEmail(String email) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findByEmail(email));
-    }
-
-    public SellerDto getSellerByUsername(String username) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findByUsername(username));
-    }
-
-    public SellerDto getSellerByEmailAndPassword(String email, String password) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findByEmailAndPassword(email, password));
-    }
-
-    public SellerDto getSellerByUsernameAndPassword(String username, String password) {
-        return SellerMapper.INSTANCE.toSellerDto(sellerRepository.findByUsernameAndPassword(username, password));
+    public void deleteSeller(Long id) {
+        sellerRepository.deleteById(id);
     }
 }

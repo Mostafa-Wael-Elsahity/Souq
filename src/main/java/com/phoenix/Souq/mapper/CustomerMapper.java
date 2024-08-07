@@ -7,14 +7,15 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper
 public interface CustomerMapper {
-
     CustomerMapper INSTANCE = Mappers.getMapper(CustomerMapper.class);
-
-    CustomerDto toDto(Customer customer);
 
     Customer toEntity(CustomerDto customerDto);
 
-    List<CustomerDto> toDtoList(List<Customer> all);
+    CustomerDto toDto(Customer customer);
+
+    List<CustomerDto> toDtoList(List<Customer> customers);
+
+    List<Customer> toEntityList(List<CustomerDto> customerDtos);
 }

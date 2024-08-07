@@ -18,9 +18,6 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
-    public CustomerRepository getCustomerRepository() {
-        return customerRepository;
-    }
 
     public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
@@ -31,14 +28,8 @@ public class CustomerService {
     }
 
     public CustomerDto updateCustomer(Long id, CustomerDto customerDto) {
-        Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new CustomerNotFoundException("Customer not found with id: " + id));
-
-        customer.setEmail(customerDto.getEmail());
-        customer.setUsername(customerDto.getUsername());
-        customer.setPassword(customerDto.getPassword());
-        customer.setPhoneNumber(customerDto.getPhoneNumber());
-
+        Customer customer = CustomerMapper.INSTANCE.toEntity(customerDto);
+        customer.setId(id);
         return CustomerMapper.INSTANCE.toDto(customerRepository.save(customer));
     }
 

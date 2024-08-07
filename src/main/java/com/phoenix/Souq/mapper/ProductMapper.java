@@ -5,11 +5,17 @@ import com.phoenix.Souq.entity.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper(componentModel = "spring")
+import java.util.List;
+
+@Mapper
 public interface ProductMapper {
     ProductMapper INSTANCE = Mappers.getMapper(ProductMapper.class);
 
     ProductDto toDto(Product product);
 
     Product toEntity(ProductDto productDto);
+
+    List<ProductDto> toDtoList(List<Product> all);
+
+    List<Product> toEntityList(List<ProductDto> productDtoList);
 }

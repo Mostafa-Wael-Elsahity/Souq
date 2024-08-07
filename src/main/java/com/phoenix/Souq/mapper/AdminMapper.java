@@ -1,14 +1,13 @@
 package com.phoenix.Souq.mapper;
 
 import com.phoenix.Souq.dto.AdminDto;
-import com.phoenix.Souq.dto.CustomerDto;
 import com.phoenix.Souq.entity.Admin;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper
 public interface AdminMapper {
 
     AdminMapper INSTANCE = Mappers.getMapper(AdminMapper.class);
@@ -17,7 +16,7 @@ public interface AdminMapper {
 
     Admin toEntity(AdminDto adminDto);
 
+    Admin toEntity(Admin admin);
 
-    List<CustomerDto> toDtoList(List<Admin> all);
-
+    List<Admin> toDtoList(List<Admin> all);
 }

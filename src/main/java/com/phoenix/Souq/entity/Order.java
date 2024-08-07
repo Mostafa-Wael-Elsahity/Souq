@@ -1,7 +1,6 @@
 package com.phoenix.Souq.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -23,15 +22,15 @@ public class Order {
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
 
-    @NotNull
+    //    @NotNull
     @Column(name = "order_date", nullable = false)
     private LocalDateTime orderDate;
 
-    @NotNull
+    //    @NotNull
     @Column(name = "total_price", nullable = false)
     private Double totalPrice;
 
-    @NotNull
+    //    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private OrderStatus status;
@@ -44,12 +43,23 @@ public class Order {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @NotNull
+    //    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_method", nullable = false)
     private PaymentMethod paymentMethod;
 
-    @NotNull
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "id=" + id +
+                ", quantity=" + quantity +
+                ", orderDate=" + orderDate +
+                ", totalPrice=" + totalPrice +
+                ", status=" + status +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", paymentMethod=" + paymentMethod +
+                '}';
+    }
 }

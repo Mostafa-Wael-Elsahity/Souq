@@ -34,9 +34,8 @@ public class OrderController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity updateProduct(@PathVariable Long id, @Valid @RequestBody OrderDto orderDto) {
+    public void updateProduct(@PathVariable Long id, @Valid @RequestBody OrderDto orderDto) {
         orderService.updateOrder(id, orderDto);
-        return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")

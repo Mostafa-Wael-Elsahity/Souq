@@ -2,9 +2,11 @@ package com.phoenix.Souq.controller;
 
 import com.phoenix.Souq.dto.SellerDto;
 import com.phoenix.Souq.service.SellerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,41 +21,29 @@ public class SellerController {
         this.sellerService = sellerService;
     }
 
-    public List<SellerDto> getAllSellers() {
-        return sellerService.getAllSellers();
+    @GetMapping("/{id}")
+    public ResponseEntity<SellerDto> getSellerById(@PathVariable Long id) {
+        return ResponseEntity.ok(sellerService.getSellerById(id));
     }
 
-    public SellerDto getSellerById(Long id) {
-        return sellerService.getSellerById(id);
+    @GetMapping
+    public ResponseEntity<List<SellerDto>> getAllSellers() {
+        return ResponseEntity.ok(sellerService.getAllSellers());
     }
 
-    public SellerDto createSeller(SellerDto sellerDto) {
-        return sellerService.createSeller(sellerDto);
+    @PostMapping
+    public ResponseEntity<SellerDto> createSeller(@Valid @RequestBody SellerDto sellerDto) {
+        return ResponseEntity.ok(sellerService.createSeller(sellerDto));
     }
 
-    public SellerDto updateSeller(Long id, SellerDto sellerDto) {
-        return sellerService.updateSeller(id, sellerDto);
+    @PutMapping("/{id}")
+    public ResponseEntity<SellerDto> updateSeller(@PathVariable Long id, @Valid @RequestBody SellerDto sellerDto) {
+        return ResponseEntity.ok(sellerService.updateSeller(id, sellerDto));
     }
 
-    public void deleteSeller(Long id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteSeller(@PathVariable Long id) {
         sellerService.deleteSeller(id);
+        return ResponseEntity.noContent().build();
     }
-
-    public SellerDto getSellerByEmail(String email) {
-        return sellerService.getSellerByEmail(email);
-    }
-
-    public SellerDto getSellerByUsername(String username) {
-        return sellerService.getSellerByUsername(username);
-    }
-
-    public SellerDto getSellerByEmailAndPassword(String email, String password) {
-        return sellerService.getSellerByEmailAndPassword(email, password);
-    }
-
-    public SellerDto getSellerByUsernameAndPassword(String username, String password) {
-        return sellerService.getSellerByUsernameAndPassword(username, password);
-    }
-
-
 }

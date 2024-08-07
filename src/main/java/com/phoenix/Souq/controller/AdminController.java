@@ -1,7 +1,8 @@
 package com.phoenix.Souq.controller;
 
 import com.phoenix.Souq.dto.AdminDto;
-import com.phoenix.Souq.dto.CustomerDto;
+import com.phoenix.Souq.entity.Admin;
+import com.phoenix.Souq.mapper.AdminMapper;
 import com.phoenix.Souq.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -22,17 +23,18 @@ public class AdminController {
     }
 
     @GetMapping
-    public List<CustomerDto> getAllCustomers() {
-        return adminService.getAllAdmins();
+    public List<Admin> getAllCustomers() {
+        return AdminMapper.INSTANCE.toDtoList(adminService.getAllAdmins());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AdminDto> getCustomerById(@PathVariable Long id) {
+    public ResponseEntity<AdminDto> getAdminById(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.getAdminById(id));
     }
 
     @PostMapping
-    public ResponseEntity<AdminDto> createCustomer(@Valid @RequestBody AdminDto adminDto) {
+    public ResponseEntity<AdminDto> createAdmin(@Valid @RequestBody AdminDto adminDto) {
+        System.out.println("adminDto = " + adminDto);
         return ResponseEntity.ok(adminService.createAdmin(adminDto));
     }
 

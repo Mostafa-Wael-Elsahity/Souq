@@ -7,12 +7,10 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "customers")
+@Table(name = "customer")
 @Setter
 @Getter
 @Data
@@ -33,15 +31,15 @@ public class Customer {
     private String username;
 
     @Column(name = "email", unique = true, nullable = false)
-    @Email
+//    @Email
     private String email;
 
     @Column(name = "password", nullable = false)
-    @Size(min = 8, message = "Password must be at least 8 characters long")
+//    @Size(min = 8, message = "Password must be at least 8 characters long")
     private String password;
 
     @Column(name = "phone_number")
-    @Size(min = 10, max = 12, message = "Phone number must be 10 digits long")
+//    @Size(min = 10, max = 12, message = "Phone number must be 10 digits long")
     private String phoneNumber;
 
     @Column(name = "created_at", nullable = false, updatable = false)
