@@ -35,4 +35,8 @@ public class Delivery {
         this.trackingNumber = UUID.randomUUID().toString();
         this.status = DeliveryStatus.PENDING;
     }
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "order_id")
+    private Order order;
 }

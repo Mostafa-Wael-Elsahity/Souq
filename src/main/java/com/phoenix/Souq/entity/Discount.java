@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 @Setter
 @Data
 public class Discount {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -36,4 +35,13 @@ public class Discount {
 
     @Column(name = "end_date", nullable = false)
     private LocalDateTime endDate;
+
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH}, fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id")
+    private Product product;
+
+    @ManyToOne(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinColumn(name = "seller_id")
+    private Seller seller;
+
 }

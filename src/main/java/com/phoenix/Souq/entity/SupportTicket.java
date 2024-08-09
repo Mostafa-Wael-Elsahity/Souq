@@ -42,4 +42,8 @@ public class SupportTicket {
     @Column(name = "closed_at")
     private LocalDateTime closedAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
+
 }
