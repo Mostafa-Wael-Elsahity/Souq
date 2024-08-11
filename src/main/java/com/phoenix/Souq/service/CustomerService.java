@@ -5,12 +5,15 @@ import com.phoenix.Souq.entity.Customer;
 import com.phoenix.Souq.exception.CustomerNotFoundException;
 import com.phoenix.Souq.mapper.CustomerMapper;
 import com.phoenix.Souq.repository.CustomerRepository;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CustomerService {
+public class CustomerService implements UserDetailsService {
 
     private final CustomerRepository customerRepository;
 
@@ -50,7 +53,7 @@ public class CustomerService {
     }
 
     public CustomerDto getCustomerByUsername(String username) {
-        Customer customer = customerRepository.findByUsername(username);
+        Customer customer = customerRepository.findByUsername(username).orElseThrow(() -> new CustomerNotFoundException("Customer not found with username: " + username));
         return CustomerMapper.INSTANCE.toDto(customer);
     }
 
@@ -64,5 +67,8 @@ public class CustomerService {
         return CustomerMapper.INSTANCE.toDto(customer);
     }
 
-
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return customerRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("Customer not found"));
+    }
 }

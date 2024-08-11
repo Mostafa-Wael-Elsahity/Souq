@@ -7,7 +7,7 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface SupportTicketMapper {
     SupportTicketMapper INSTANCE = Mappers.getMapper(SupportTicketMapper.class);
 

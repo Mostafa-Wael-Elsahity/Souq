@@ -7,14 +7,14 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface SellerMapper {
 
     SellerMapper INSTANCE = Mappers.getMapper(SellerMapper.class);
 
-    SellerDto toSellerDto(Seller seller);
-
     Seller toSeller(SellerDto sellerDto);
 
     List<SellerDto> toDtoList(List<Seller> all);
+
+    SellerDto toDto(Seller seller);
 }

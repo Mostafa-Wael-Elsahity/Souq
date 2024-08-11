@@ -11,4 +11,6 @@ public interface CustomerSupportRepository extends JpaRepository<CustomerSupport
     CustomerSupport save(CustomerSupport customerSupport);
 
     Optional<CustomerSupport> findById(Long id);
+
+    Optional<CustomerSupport> findByUsername(String username);
 }

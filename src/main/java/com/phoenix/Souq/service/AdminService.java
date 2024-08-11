@@ -5,14 +5,18 @@ import com.phoenix.Souq.entity.Admin;
 import com.phoenix.Souq.mapper.AdminMapper;
 import com.phoenix.Souq.repository.AdminRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class AdminService {
+public class AdminService implements UserDetailsService {
 
     private final AdminRepository adminRepository;
+    private final AdminMapper adminMapper = AdminMapper.INSTANCE;
 
     @Autowired
     public AdminService(AdminRepository adminRepository) {
@@ -83,5 +87,18 @@ public class AdminService {
 
     public List<Admin> getAllAdmins() {
         return AdminMapper.INSTANCE.toDtoList(adminRepository.findAll());
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return adminRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("Admin not found"));
+    }
+
+    public AdminDto convertToDto(Admin admin) {
+        return adminMapper.toDto(admin);
+    }
+
+    public Admin convertToEntity(AdminDto adminDto) {
+        return adminMapper.toEntity(adminDto);
     }
 }

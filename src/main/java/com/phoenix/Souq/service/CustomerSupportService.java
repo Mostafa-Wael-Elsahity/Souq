@@ -5,10 +5,13 @@ import com.phoenix.Souq.entity.CustomerSupport;
 import com.phoenix.Souq.mapper.CustomerSupportMapper;
 import com.phoenix.Souq.repository.CustomerSupportRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CustomerSupportService {
+public class CustomerSupportService implements UserDetailsService {
     private final CustomerSupportRepository customerSupportRepository;
 
     @Autowired
@@ -37,5 +40,11 @@ public class CustomerSupportService {
     public CustomerSupportDto getCustomerSupportById(Long id) {
         return CustomerSupportMapper.INSTANCE.toDto(customerSupportRepository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("CustomerSupport with id " + id + " does not exist")));
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return customerSupportRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Customer Support with username " + username + " not found"));
     }
 }
