@@ -9,4 +9,5 @@ import lombok.*;
 @AllArgsConstructor
 public class LoginResponseCustomerDto {
     private CustomerDto customer;
+    private String token;
 }

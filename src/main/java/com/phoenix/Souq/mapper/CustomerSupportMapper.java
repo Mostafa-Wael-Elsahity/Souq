@@ -13,9 +13,9 @@ public interface CustomerSupportMapper {
 
     CustomerSupportDto toDto(CustomerSupport customerSupport);
 
-    List<CustomerSupportDto> toDtoList(List<CustomerSupport> customerSupports);
-
-    List<CustomerSupport> toEntityList(List<CustomerSupportDto> customerSupportDtos);
-
     CustomerSupport toEntity(CustomerSupportDto customerSupportDto);
+
+    List<CustomerSupport> toEntityList(List<CustomerSupportDto> all);
+
+    List<CustomerSupportDto> toDtoList(List<CustomerSupport> all);
 }

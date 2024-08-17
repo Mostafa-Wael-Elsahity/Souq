@@ -1,8 +1,6 @@
 package com.phoenix.Souq.controller;
 
 import com.phoenix.Souq.dto.AdminDto;
-import com.phoenix.Souq.entity.Admin;
-import com.phoenix.Souq.mapper.AdminMapper;
 import com.phoenix.Souq.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +21,8 @@ public class AdminController {
     }
 
     @GetMapping
-    public List<Admin> getAllCustomers() {
-        return AdminMapper.INSTANCE.toDtoList(adminService.getAllAdmins());
+    public List<AdminDto> getAllCustomers() {
+        return adminService.getAllAdmins();
     }
 
     @GetMapping("/{id}")

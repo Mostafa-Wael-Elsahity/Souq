@@ -85,7 +85,7 @@ public class AdminService implements UserDetailsService {
         return AdminMapper.INSTANCE.toDto(admin);
     }
 
-    public List<Admin> getAllAdmins() {
+    public List<AdminDto> getAllAdmins() {
         return AdminMapper.INSTANCE.toDtoList(adminRepository.findAll());
     }
 

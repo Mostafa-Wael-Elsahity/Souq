@@ -66,32 +66,32 @@ public class AuthenticationController {
     }
 
     @PostMapping("/admin/logout")
-    public ResponseEntity<Void> logoutAdmin() {
-        authenticationService.logoutAdmin();
+    public ResponseEntity<Void> logoutAdmin(@RequestHeader("Authorization") String token) {
+        authenticationService.logoutAdmin(token);
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/customer/logout")
-    public ResponseEntity<Void> logoutCustomer() {
-        authenticationService.logoutCustomer();
+    public ResponseEntity<Void> logoutCustomer(@RequestHeader("Authorization") String token) {
+        authenticationService.logoutCustomer(token);
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/seller/logout")
-    public ResponseEntity<Void> logoutSeller() {
-        authenticationService.logoutSeller();
+    public ResponseEntity<Void> logoutSeller(@RequestHeader("Authorization") String token) {
+        authenticationService.logoutSeller(token);
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/customerSupport/logout")
-    public ResponseEntity<Void> logoutCustomerSupport() {
-        authenticationService.logoutCustomerSupport();
+    public ResponseEntity<Void> logoutCustomerSupport(@RequestHeader("Authorization") String token) {
+        authenticationService.logoutCustomerSupport(token);
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/supplier/logout")
-    public ResponseEntity<Void> logoutSupplier() {
-        authenticationService.logoutSupplier();
+    public ResponseEntity<Void> logoutSupplier(@RequestHeader("Authorization") String token) {
+        authenticationService.logoutSupplier(token);
         return ResponseEntity.ok().build();
     }
 }

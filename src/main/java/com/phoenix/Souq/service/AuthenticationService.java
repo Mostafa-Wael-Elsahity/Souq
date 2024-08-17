@@ -4,9 +4,8 @@ import com.phoenix.Souq.dto.*;
 import com.phoenix.Souq.entity.*;
 import com.phoenix.Souq.mapper.*;
 import com.phoenix.Souq.repository.*;
+import com.phoenix.Souq.util.TokenUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -29,11 +28,12 @@ public class AuthenticationService {
     private final CustomerSupportRoleRepository customerSupportRoleRepository;
     private final SupplierRepository supplierRepository;
     private final SupplierRoleRepository supplierRoleRepository;
-    private final AuthenticationManager authenticationManager;
     private final PasswordEncoder passwordEncoder;
+    @Autowired
+    private TokenUtil tokenUtil;
 
     @Autowired
-    public AuthenticationService(AdminRepository adminRepository, AdminRoleRepository adminRoleRepository, CustomerRepository customerRepository, CustomerRoleRepository customerRoleRepository, SellerRepository sellerRepository, SellerRoleRepository sellerRoleRepository, CustomerSupportRepository customerSupportRepository, CustomerSupportRoleRepository customerSupportRoleRepository, SupplierRepository supplierRepository, SupplierRoleRepository supplierRoleRepository, @Qualifier("authenticationManager") AuthenticationManager authenticationManager, PasswordEncoder passwordEncoder) {
+    public AuthenticationService(AdminRepository adminRepository, AdminRoleRepository adminRoleRepository, CustomerRepository customerRepository, CustomerRoleRepository customerRoleRepository, SellerRepository sellerRepository, SellerRoleRepository sellerRoleRepository, CustomerSupportRepository customerSupportRepository, CustomerSupportRoleRepository customerSupportRoleRepository, SupplierRepository supplierRepository, SupplierRoleRepository supplierRoleRepository, PasswordEncoder passwordEncoder) {
         this.adminRepository = adminRepository;
         this.adminRoleRepository = adminRoleRepository;
         this.customerRepository = customerRepository;
@@ -44,7 +44,6 @@ public class AuthenticationService {
         this.customerSupportRoleRepository = customerSupportRoleRepository;
         this.supplierRepository = supplierRepository;
         this.supplierRoleRepository = supplierRoleRepository;
-        this.authenticationManager = authenticationManager;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -63,13 +62,10 @@ public class AuthenticationService {
         try {
             Admin admin = adminRepository.findByUsername(loginRequestAdminDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
             if (passwordEncoder.matches(loginRequestAdminDto.getPassword(), admin.getPassword())) {
-                System.out.println("Admin: " + admin);
                 AdminDto adminDto = AdminMapper.INSTANCE.toDto(admin);
-                ;
-                System.out.println("adminDto = " + adminDto);
-                LoginResponseAdminDto loginResponseAdminDto = new LoginResponseAdminDto(adminDto);
-                System.out.println("loginResponseAdminDto = " + loginResponseAdminDto);
-                return loginResponseAdminDto;
+                String token = tokenUtil.generateJwt(adminDto.getUsername(), "admin", 3600);
+                tokenUtil.saveToken(token, admin);
+                return new LoginResponseAdminDto(adminDto, token);
             } else {
                 throw new RuntimeException("Invalid password");
             }
@@ -93,7 +89,9 @@ public class AuthenticationService {
         try {
             Customer customer = customerRepository.findByUsername(loginRequestCustomerDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
             if (passwordEncoder.matches(loginRequestCustomerDto.getPassword(), customer.getPassword())) {
-                return new LoginResponseCustomerDto(CustomerMapper.INSTANCE.toDto(customer));
+                String token = tokenUtil.generateJwt(customer.getUsername(), "customer", 3600);
+                tokenUtil.saveToken(token, customer);
+                return new LoginResponseCustomerDto(CustomerMapper.INSTANCE.toDto(customer), token);
             } else {
                 throw new RuntimeException("Invalid password");
             }
@@ -117,7 +115,9 @@ public class AuthenticationService {
         try {
             CustomerSupport customerSupport = customerSupportRepository.findByUsername(loginRequestCustomerSupportDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
             if (passwordEncoder.matches(loginRequestCustomerSupportDto.getPassword(), customerSupport.getPassword())) {
-                return new LoginResponseCustomerSupportDto(CustomerSupportMapper.INSTANCE.toDto(customerSupport));
+                String token = tokenUtil.generateJwt(customerSupport.getUsername(), "customerSupport", 3600);
+                tokenUtil.saveToken(token, customerSupport);
+                return new LoginResponseCustomerSupportDto(CustomerSupportMapper.INSTANCE.toDto(customerSupport), token);
             } else {
                 throw new RuntimeException("Invalid password");
             }
@@ -141,7 +141,9 @@ public class AuthenticationService {
         try {
             Supplier supplier = supplierRepository.findByUsername(loginRequestSupplierDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
             if (passwordEncoder.matches(loginRequestSupplierDto.getPassword(), supplier.getPassword())) {
-                return new LoginResponseSupplierDto(SupplierMapper.INSTANCE.toDto(supplier));
+                String token = tokenUtil.generateJwt(supplier.getUsername(), "supplier", 3600);
+                tokenUtil.saveToken(token, supplier);
+                return new LoginResponseSupplierDto(SupplierMapper.INSTANCE.toDto(supplier), token);
             } else {
                 throw new RuntimeException("Invalid password");
             }
@@ -165,7 +167,9 @@ public class AuthenticationService {
         try {
             Seller seller = sellerRepository.findByUsername(loginRequestSellerDto.getUsername()).orElseThrow(() -> new RuntimeException("User not found"));
             if (passwordEncoder.matches(loginRequestSellerDto.getPassword(), seller.getPassword())) {
-                return new LoginResponseSellerDto(SellerMapper.INSTANCE.toDto(seller));
+                String token = tokenUtil.generateJwt(seller.getUsername(), "seller", 3600);
+                tokenUtil.saveToken(token, seller);
+                return new LoginResponseSellerDto(SellerMapper.INSTANCE.toDto(seller), token);
             } else {
                 throw new RuntimeException("Invalid password");
             }
@@ -174,27 +178,28 @@ public class AuthenticationService {
         }
     }
 
-    public void logout() {
+    public void logout(String token) {
+        tokenUtil.deleteJwt(token);
         SecurityContextHolder.clearContext();
     }
 
-    public void logoutAdmin() {
-        logout();
+    public void logoutAdmin(String token) {
+        logout(token);
     }
 
-    public void logoutCustomer() {
-        logout();
+    public void logoutCustomer(String token) {
+        logout(token);
     }
 
-    public void logoutSeller() {
-        logout();
+    public void logoutSeller(String token) {
+        logout(token);
     }
 
-    public void logoutCustomerSupport() {
-        logout();
+    public void logoutCustomerSupport(String token) {
+        logout(token);
     }
 
-    public void logoutSupplier() {
-        logout();
+    public void logoutSupplier(String token) {
+        logout(token);
     }
 }

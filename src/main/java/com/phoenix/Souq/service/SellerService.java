@@ -31,13 +31,13 @@ public class SellerService implements UserDetailsService {
     }
 
     public SellerDto createSeller(SellerDto sellerDto) {
-        Seller seller = SellerMapper.INSTANCE.toSeller(sellerDto);
+        Seller seller = SellerMapper.INSTANCE.toEntity(sellerDto);
         seller = sellerRepository.save(seller);
         return SellerMapper.INSTANCE.toDto(seller);
     }
 
     public SellerDto updateSeller(Long id, SellerDto sellerDto) {
-        Seller seller = SellerMapper.INSTANCE.toSeller(sellerDto);
+        Seller seller = SellerMapper.INSTANCE.toEntity(sellerDto);
         seller.setId(id);
         seller = sellerRepository.save(seller);
         return SellerMapper.INSTANCE.toDto(seller);

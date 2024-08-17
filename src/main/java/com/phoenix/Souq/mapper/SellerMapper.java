@@ -9,12 +9,13 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface SellerMapper {
-
     SellerMapper INSTANCE = Mappers.getMapper(SellerMapper.class);
 
-    Seller toSeller(SellerDto sellerDto);
+    SellerDto toDto(Seller seller);
+
+    Seller toEntity(SellerDto sellerDto);
+
+    List<Seller> toEntityList(List<SellerDto> all);
 
     List<SellerDto> toDtoList(List<Seller> all);
-
-    SellerDto toDto(Seller seller);
 }

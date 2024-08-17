@@ -11,11 +11,11 @@ import java.util.List;
 public interface CustomerMapper {
     CustomerMapper INSTANCE = Mappers.getMapper(CustomerMapper.class);
 
-    Customer toEntity(CustomerDto customerDto);
-
     CustomerDto toDto(Customer customer);
 
-    List<CustomerDto> toDtoList(List<Customer> customers);
+    Customer toEntity(CustomerDto customerDto);
 
-    List<Customer> toEntityList(List<CustomerDto> customerDtos);
+    List<Customer> toEntityList(List<CustomerDto> all);
+
+    List<CustomerDto> toDtoList(List<Customer> all);
 }
