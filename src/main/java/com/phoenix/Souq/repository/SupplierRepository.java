@@ -10,6 +10,8 @@ import java.util.Optional;
 public interface SupplierRepository extends JpaRepository<Supplier, Long> {
     Supplier save(Supplier supplier);
 
+    Optional<Supplier> findByUsername(String username);
+
     Optional<Supplier> findById(Long id);
 
     void deleteById(Long id);

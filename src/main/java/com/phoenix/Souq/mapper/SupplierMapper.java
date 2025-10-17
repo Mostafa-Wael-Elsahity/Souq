@@ -7,7 +7,7 @@ import org.mapstruct.factory.Mappers;
 
 import java.util.List;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface SupplierMapper {
     SupplierMapper INSTANCE = Mappers.getMapper(SupplierMapper.class);
 
@@ -15,8 +15,7 @@ public interface SupplierMapper {
 
     Supplier toEntity(SupplierDto supplierDto);
 
-    List<SupplierDto> toDtoList(List<Supplier> suppliers);
+    List<Supplier> toEntityList(List<SupplierDto> all);
 
-    List<Supplier> toEntityList(List<SupplierDto> supplierDtos);
-
+    List<SupplierDto> toDtoList(List<Supplier> all);
 }

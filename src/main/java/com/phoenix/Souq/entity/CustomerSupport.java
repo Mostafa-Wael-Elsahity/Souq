@@ -7,15 +7,19 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Set;
 
 @Entity
 @Table(name = "customer_support")
 @Data
 @Setter
 @Getter
-public class CustomerSupport {
+public class CustomerSupport implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -48,10 +52,36 @@ public class CustomerSupport {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @Column(name = "is_active")
-    private boolean isActive;
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH, CascadeType.DETACH})
+    @JoinTable(
+            name = "customer_support_role_mapping",
+            joinColumns = @JoinColumn(name = "customer_support_id"),
+            inverseJoinColumns = @JoinColumn(name = "customer_support_role_id")
+    )
+    private Set<CustomerSupportRole> authorities;
 
-    @Column(name = "is_verified")
-    private boolean isVerified;
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return authorities;
+    }
 
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
 }

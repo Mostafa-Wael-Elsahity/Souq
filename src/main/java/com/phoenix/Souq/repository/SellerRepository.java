@@ -4,12 +4,14 @@ import com.phoenix.Souq.entity.Seller;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface SellerRepository extends JpaRepository<Seller, Long> {
 
     Seller findByEmail(String email);
 
-    Seller findByUsername(String username);
+    Optional<Seller> findByUsername(String username);
 
     Seller findByEmailAndPassword(String email, String password);
 

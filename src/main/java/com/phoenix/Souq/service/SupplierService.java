@@ -5,10 +5,13 @@ import com.phoenix.Souq.entity.Supplier;
 import com.phoenix.Souq.mapper.SupplierMapper;
 import com.phoenix.Souq.repository.SupplierRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SupplierService {
+public class SupplierService implements UserDetailsService {
     private final SupplierRepository supplierRepository;
 
     @Autowired
@@ -34,5 +37,11 @@ public class SupplierService {
 
     public void deleteSupplier(Long id) {
         supplierRepository.deleteById(id);
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return supplierRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Supplier with username " + username + " not found"));
     }
 }
